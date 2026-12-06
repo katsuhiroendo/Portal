@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261206e">
+  <link rel="stylesheet" href="css/style.css?v=20261206f">
 </head>
 <body>
   <a class="skip" href="#apps">診断の一覧へ移動</a>
@@ -20,6 +20,9 @@
 
   <header class="topbar">
     <a class="logo" href="./" aria-label="こころの小部屋 トップ">こころの小部屋</a>
+    <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" aria-label="BGMを切り替え">
+      <span class="sound-on">♪ 音あり</span><span class="sound-off">音なし</span>
+    </button>
   </header>
 
   <main>
@@ -88,9 +91,10 @@
       </ul>
     </section>
 
+    <p class="credit">BGM: 「涙の結晶」 BGMer（フリーBGM）</p>
   </main>
 
-
   <script src="js/ambient.js?v=20261206a"></script>
+  <script src="js/sound.js?v=20261206a"></script>
 </body>
 </html>

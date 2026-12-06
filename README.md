@@ -23,3 +23,5 @@ http://localhost:8790 を開いてください。GitHub Pages でもそのまま
 - `index.html` … ページ本体（各アプリへのカード）
 - `css/style.css` … いろこころと同じデザイントークン
 - `js/ambient.js` … 背景にただよう光の粒（動きを減らす設定では静止）
+- `js/sound.js` … BGM（最初の操作で再生、右上で音あり／音なし、診断へ移るときはフェードアウト）
+- `audio/namida.mp3` … BGM「涙の結晶」 BGMer（フリーBGM）。96kbps・ラウドネス -20 LUFS に変換
