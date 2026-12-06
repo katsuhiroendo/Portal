@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portal", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8790", "--directory", "/Users/katsuhiroendo/Developer/Portal"], "port": 8790 }
+  ]
+}

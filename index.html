@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>こころの小部屋 ― 色・手相・動物でひらく、3つの診断</title>
+  <meta name="description" content="塗り絵の色彩診断「いろこころ」、手相鑑定「てのひら日和」、99種の動物性格診断「森の標本室 ANIMA FLORA」。登録不要・無料の3つの診断から、気になるものを選んでひらけます。">
+  <meta name="theme-color" content="#FBF7F2">
+  <meta property="og:title" content="こころの小部屋 ― 色・手相・動物でひらく、3つの診断">
+  <meta property="og:description" content="塗り絵の色彩診断・手相鑑定・99種の動物性格診断。登録不要・無料の3つの診断から選んでひらけます。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261206a">
+</head>
+<body>
+  <a class="skip" href="#apps">診断の一覧へ移動</a>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="logo" href="./" aria-label="こころの小部屋 トップ">こころの小部屋</a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="intro-eyebrow" lang="en">Kokoro Atelier</p>
+      <h1 class="intro-title" id="title"><span>こころの</span><span>小部屋</span></h1>
+      <p class="intro-sub">色・手相・動物でひらく、3つの診断</p>
+      <div class="intro-art" aria-hidden="true">
+        <span style="--c:#F3C9CF;--d:0s"></span><span style="--c:#CFE0D3;--d:.6s"></span><span style="--c:#D9D0EA;--d:1.2s"></span><span style="--c:#F6E2C0;--d:1.8s"></span>
+      </div>
+      <p class="intro-lead">
+        今日は、どの扉からこころをひらきますか。<br>
+        塗り絵の色、手のひらの線、森の動物たち。<br class="pc">
+        気になるものをひとつ選んで、<em>3〜4分</em>のひとときをどうぞ。
+      </p>
+    </section>
+
+    <section class="apps" id="apps" aria-labelledby="apps-title" tabindex="-1">
+      <h2 class="sr-only" id="apps-title">診断を選ぶ</h2>
+      <ul class="app-list">
+        <li>
+          <article class="app-card" style="--a1:#F3C9CF;--a2:#D9D0EA;--a3:#F6E2C0" aria-labelledby="t-iro">
+            <div class="app-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="app-icon"><path d="M32 8c-14 0-24 10-24 22 0 10 7 15 13 15 4 0 5 3 4 6-1 4 2 6 7 6 14 0 24-12 24-26C56 18 46 8 32 8z"/><circle cx="22" cy="27" r="3.4"/><circle cx="32" cy="20" r="3.4"/><circle cx="43" cy="25" r="3.4"/><circle cx="44" cy="37" r="3.4"/></svg>
+            </div>
+            <p class="app-eyebrow" lang="en">Color Emotion Atelier</p>
+            <h3 class="app-title" id="t-iro">いろこころ</h3>
+            <p class="app-sub">塗り絵で心をひらく、色彩診断</p>
+            <p class="app-desc">4枚の線画を好きな色で塗るだけ。今の感情・本当の性格・これからの未来・幸せになれる相手を読み解きます。</p>
+            <dl class="app-meta">
+              <div><dt>所要時間</dt><dd>約3分</dd></div>
+              <div><dt>つかうもの</dt><dd>指先ひとつ</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="https://katsuhiroendo.github.io/ColorEmotion/">ひらいてみる<span class="sr-only">（いろこころ）</span></a>
+          </article>
+        </li>
+        <li>
+          <article class="app-card" style="--a1:#F6E2C0;--a2:#F3C9CF;--a3:#CFE3EE" aria-labelledby="t-palm">
+            <div class="app-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="app-icon app-icon-line"><path d="M20 56c-4-6-8-13-8-20 0-3 3-4 5-2l5 6V14c0-2 1.5-3.5 3.5-3.5S29 12 29 14v16-20c0-2 1.5-3.5 3.5-3.5S36 8 36 10v20-17c0-2 1.5-3.5 3.5-3.5S43 11 43 13v18-12c0-2 1.5-3.5 3.5-3.5S50 17 50 19v19c0 9-5 15-8 18"/><path d="M25 46c4-3 9-4 14-2M24 39c5 1 10 0 14-3"/></svg>
+            </div>
+            <p class="app-eyebrow" lang="en">Palm Reading Atelier</p>
+            <h3 class="app-title" id="t-palm">てのひら日和</h3>
+            <p class="app-sub">手のひらで心をひらく、手相鑑定</p>
+            <p class="app-desc">両手の手のひらを撮るだけ。6本の線を読みとり、生まれ持った本質・これからの流れ・恋のかたちを鑑定します。</p>
+            <dl class="app-meta">
+              <div><dt>所要時間</dt><dd>約3分</dd></div>
+              <div><dt>つかうもの</dt><dd>カメラ（写真は保存しません）</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="https://katsuhiroendo.github.io/PalmReading/">ひらいてみる<span class="sr-only">（てのひら日和）</span></a>
+          </article>
+        </li>
+        <li>
+          <article class="app-card" style="--a1:#CFE0D3;--a2:#F6E2C0;--a3:#D9D0EA" aria-labelledby="t-anima">
+            <div class="app-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="app-icon app-icon-line"><path d="M32 56V24"/><path d="M32 40c-10 0-17-7-18-18 10 0 17 6 18 14M32 32c2-10 9-17 18-17-1 10-7 17-17 18"/><circle cx="32" cy="12" r="4"/></svg>
+            </div>
+            <p class="app-eyebrow" lang="en">Anima Flora Atelier</p>
+            <h3 class="app-title" id="t-anima">森の標本室 <small lang="en">ANIMA FLORA</small></h3>
+            <p class="app-sub">99種の動物でひらく、性格診断</p>
+            <p class="app-desc">30の情景に答えると、5つの気質から、99種の動物の中でいちばん心が響き合う一頭と、ふたりの相性をお届けします。</p>
+            <dl class="app-meta">
+              <div><dt>所要時間</dt><dd>約4分</dd></div>
+              <div><dt>つかうもの</dt><dd>指先ひとつ</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="https://katsuhiroendo.github.io/AnimalPersonalityTest/">ひらいてみる<span class="sr-only">（森の標本室）</span></a>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 class="promise-title" id="promise-title">3つの診断に共通する、やくそく</h2>
+      <ul>
+        <li><b>登録不要・無料</b>お名前はニックネームで大丈夫です。</li>
+        <li><b>この端末の中だけ</b>結果や写真をどこかへ送ることはありません。</li>
+        <li><b>いつでも見返せる</b>結果はQRコードとURLで、あとから同じものをひらけます。</li>
+      </ul>
+      <p class="promise-note">いずれも心理学や伝統的な読み方にもとづく、エンターテインメントとしての診断です。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© こころの小部屋</p>
+  </footer>
+
+  <script src="js/ambient.js?v=20261206a"></script>
+</body>
+</html>

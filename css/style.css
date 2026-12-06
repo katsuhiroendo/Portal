@@ -1,0 +1,197 @@
+/* =========================================================
+ * こころの小部屋  style.css
+ * いろこころ / てのひら日和 / 森の標本室 と同じデザインシステム
+ * 生成り紙 × くすみパステル × 細い金線
+ * ========================================================= */
+:root {
+  --paper: #FBF7F2;
+  --ink: #3B302C;
+  --ink-soft: #6B5A52;
+  --muted: #8C7C72; /* 生成り紙の上で 4.5:1 を満たすよう、元の #9A8A80 を少し濃く */
+  --rose: #C98B8B;
+  --rose-deep: #A9686C;
+  --sage: #9BAF9A;
+  --lav: #A79BB8;
+  --gold: #C2A26B;
+  --gold-text: #8E7140;
+  --line: rgba(107, 90, 82, .16);
+  --card: rgba(255, 255, 255, .64);
+  --shadow: 0 18px 50px -24px rgba(91, 64, 52, .35);
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 800px at 15% -10%, #fff 0%, transparent 60%),
+    radial-gradient(900px 700px at 110% 110%, #fff 0%, transparent 60%),
+    var(--paper);
+  letter-spacing: .04em;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+em { font-style: normal; background: linear-gradient(transparent 62%, rgba(201, 139, 139, .28) 0); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50; padding: 8px 16px; border-radius: 99px;
+  background: #fff; color: var(--ink); box-shadow: var(--shadow); text-decoration: none; font-size: 14px;
+}
+.skip:focus { top: 12px; }
+
+#ambient { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ---------- トップバー ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px clamp(16px, 4vw, 36px);
+  padding-top: max(14px, env(safe-area-inset-top));
+  background: linear-gradient(var(--paper) 55%, rgba(251, 247, 242, 0));
+}
+.logo {
+  font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .2em; color: var(--ink-soft);
+  text-decoration: none; white-space: nowrap;
+}
+@media (max-width: 480px) { .logo { font-size: 15px; letter-spacing: .1em; } }
+
+main { position: relative; z-index: 1; padding: 84px clamp(16px, 4vw, 40px) 24px; }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 99px; padding: 14px 30px; cursor: pointer; text-decoration: none;
+  font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .12em;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), opacity .3s;
+}
+.btn-primary {
+  border: 0; color: #fff;
+  background: linear-gradient(135deg, #D7A0A0 0%, var(--rose-deep) 100%);
+  box-shadow: 0 12px 28px -12px rgba(169, 104, 108, .8);
+  text-shadow: 0 1px 2px rgba(120, 60, 64, .35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(169, 104, 108, .9); }
+.btn-primary::after { content: "→"; font-family: var(--sans); font-weight: 400; transition: transform .3s var(--ease); }
+.btn-primary:hover::after { transform: translateX(3px); }
+
+/* ---------- オープニング ---------- */
+.intro { max-width: 640px; margin: 0 auto; text-align: center; padding-top: 3vh; }
+.intro-eyebrow { font-family: var(--serif); letter-spacing: .4em; font-size: 12px; color: var(--gold-text); margin: 0; text-transform: uppercase; }
+.intro-title {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 11vw, 80px); line-height: 1.15;
+  margin: 10px 0 4px; letter-spacing: .12em;
+}
+.intro-title span { display: inline-block; animation: rise 1.4s var(--ease) both; }
+.intro-title span:nth-child(2) { animation-delay: .25s; color: var(--rose-deep); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.intro-sub { font-family: var(--serif); color: var(--ink-soft); margin: 0 0 18px; letter-spacing: .3em; }
+.intro-art { position: relative; height: 120px; margin: 6px auto 14px; width: 220px; }
+.intro-art span {
+  position: absolute; width: 90px; height: 90px; border-radius: 50%; background: var(--c);
+  mix-blend-mode: multiply; filter: blur(.5px); opacity: .85;
+  animation: drift 7s ease-in-out infinite; animation-delay: var(--d);
+}
+.intro-art span:nth-child(1) { left: 20px; top: 10px; }
+.intro-art span:nth-child(2) { left: 80px; top: 0; }
+.intro-art span:nth-child(3) { left: 50px; top: 34px; }
+.intro-art span:nth-child(4) { left: 112px; top: 28px; }
+@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8px, -8px) scale(1.08); } }
+.intro-lead { font-size: 15px; color: var(--ink-soft); margin: 0 0 8px; word-break: auto-phrase; text-wrap: balance; }
+.pc { display: none; }
+@media (min-width: 720px) { .pc { display: inline; } }
+
+/* ---------- 診断カード ---------- */
+.apps { max-width: 1080px; margin: 40px auto 0; outline: none; }
+.app-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+@media (max-width: 939px) { .app-list { max-width: 520px; margin: 0 auto; } }
+@media (min-width: 940px) { .app-list { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.app-list > li { display: flex; animation: rise 1s var(--ease) both; }
+.app-list > li:nth-child(1) { animation-delay: .35s; }
+.app-list > li:nth-child(2) { animation-delay: .5s; }
+.app-list > li:nth-child(3) { animation-delay: .65s; }
+
+.app-card {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-radius: 22px; padding: 28px clamp(18px, 3vw, 26px) 26px;
+  box-shadow: var(--shadow), 0 0 0 1px var(--line);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.app-card::after {
+  content: ""; position: absolute; inset: 6px; border-radius: 17px;
+  border: 1px solid rgba(194, 162, 107, .45); pointer-events: none;
+}
+.app-card:hover, .app-card:focus-within { transform: translateY(-4px); box-shadow: 0 26px 60px -26px rgba(91, 64, 52, .45), 0 0 0 1px rgba(194, 162, 107, .5); }
+
+.app-art {
+  position: relative; width: 108px; height: 108px; margin-bottom: 14px; display: grid; place-items: center;
+}
+.app-art::before, .app-art::after {
+  content: ""; position: absolute; border-radius: 50%; mix-blend-mode: multiply; opacity: .85;
+  animation: drift 7s ease-in-out infinite;
+}
+.app-art::before { width: 78px; height: 78px; left: 4px; top: 8px; background: var(--a1); }
+.app-art::after { width: 66px; height: 66px; right: 2px; bottom: 6px; background: var(--a2); animation-delay: 1.2s; }
+.app-icon {
+  position: relative; z-index: 1; width: 52px; height: 52px;
+  fill: rgba(255, 255, 255, .55); stroke: var(--ink-soft); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.app-icon circle { fill: var(--a3); }
+.app-icon-line { fill: none; }
+.app-icon-line circle { fill: var(--a3); }
+
+.app-eyebrow { margin: 0; font-family: var(--serif); font-size: 11px; letter-spacing: .3em; color: var(--gold-text); text-transform: uppercase; }
+.app-title { margin: 4px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 5.5vw, 28px); letter-spacing: .16em; line-height: 1.4; }
+.app-title small { display: block; font-size: 12px; letter-spacing: .3em; color: var(--ink-soft); font-weight: 500; }
+.app-sub { margin: 4px 0 14px; font-family: var(--serif); font-size: 14px; color: var(--rose-deep); letter-spacing: .14em; }
+.app-desc { margin: 0 0 16px; font-size: 14px; color: var(--ink-soft); text-align: left; line-height: 1.9; }
+.app-meta {
+  width: 100%; margin: 0 0 22px; padding: 12px 0 0; border-top: 1px solid rgba(194, 162, 107, .35);
+  display: grid; gap: 4px; font-size: 13px; text-align: left;
+}
+.app-meta div { display: flex; gap: 12px; }
+.app-meta dt { flex: 0 0 6.2em; white-space: nowrap; color: var(--muted); letter-spacing: .12em; }
+.app-meta dd { margin: 0; color: var(--ink); }
+.app-card .btn { margin-top: auto; width: 100%; max-width: 300px; padding-left: 20px; padding-right: 20px; white-space: nowrap; }
+
+/* ---------- やくそく ---------- */
+.promise {
+  max-width: 760px; margin: 56px auto 0; text-align: center;
+}
+.promise-title {
+  font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .2em; color: var(--ink-soft);
+  display: flex; align-items: center; gap: 14px; justify-content: center; margin: 0 0 18px;
+}
+.promise-title::before, .promise-title::after { content: ""; flex: 0 1 60px; height: 1px; background: var(--gold); opacity: .6; }
+.promise ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 940px) { .promise ul { grid-template-columns: repeat(3, 1fr); } }
+.promise li {
+  background: rgba(255, 255, 255, .55); border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px 16px; font-size: 13px; color: var(--ink-soft); line-height: 1.8;
+}
+.promise li b { display: block; font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: .14em; margin-bottom: 2px; }
+.promise-note { font-size: 12px; color: var(--muted); margin: 18px 0 0; }
+
+.footer { position: relative; z-index: 1; text-align: center; font-size: 11px; color: var(--muted); letter-spacing: .1em; padding: 24px 16px max(24px, env(safe-area-inset-bottom)); }
+.footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 480px) {
+  .intro-sub { letter-spacing: .14em; font-size: 15px; }
+  .intro-lead { font-size: 14px; }
+  .intro-art { height: 100px; transform: scale(.85); margin-bottom: 6px; }
+  .apps { margin-top: 28px; }
+  .promise-title { font-size: 15px; letter-spacing: .1em; gap: 10px; }
+  .promise-title::before, .promise-title::after { flex-basis: 24px; }
+}
