@@ -206,14 +206,66 @@ main { position: relative; z-index: 1; padding: 84px clamp(16px, 4vw, 40px) max(
   main { padding-top: 52px; }
 }
 
+.lead-short { display: none; }
+
+/* ---------- スマートフォン・タブレット縦：1画面におさめる（スクロールなし） ---------- */
+@media (max-width: 939px) {
+  main {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(48px, 8svh, 72px) clamp(14px, 4vw, 40px) max(26px, env(safe-area-inset-bottom));
+  }
+  .intro { padding-top: 0; }
+  .intro-eyebrow { font-size: 10px; letter-spacing: .32em; }
+  .intro-title { font-size: clamp(30px, 9vw, 44px); margin: 2px 0 0; white-space: nowrap; letter-spacing: .08em; }
+  .intro-sub { font-size: 13px; letter-spacing: .12em; margin: 0 0 clamp(4px, 1svh, 10px); }
+  .intro-art, .lead-long { display: none; }
+  .lead-short { display: block; font-size: 13px; margin: 0; }
+  .apps { margin-top: clamp(10px, 2.2svh, 24px); width: 100%; }
+  .app-list { gap: clamp(8px, 1.6svh, 16px); }
+
+  .app-card {
+    display: grid; grid-template-columns: clamp(52px, 15vw, 72px) 1fr; column-gap: 14px; row-gap: 0;
+    align-items: center; text-align: left;
+    padding: clamp(10px, 1.8svh, 18px) 18px clamp(10px, 1.8svh, 18px);
+  }
+  .app-card::after { inset: 4px; border-radius: 18px; }
+  .app-card:hover, .app-card:focus-within { transform: none; }
+  .app-art { grid-row: 1 / span 3; width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+  .app-eyebrow, .app-desc { display: none; }
+  .app-title { grid-column: 2; font-size: clamp(19px, 5.4vw, 24px); letter-spacing: .1em; line-height: 1.35; margin: 0; }
+  .app-title small { display: inline; font-size: 10px; letter-spacing: .18em; margin-left: .3em; }
+  .app-sub { grid-column: 2; margin: 0; font-size: 12px; letter-spacing: .06em; line-height: 1.6; }
+  .app-meta { grid-column: 2; width: auto; margin: 0; padding: 0; border: 0; font-size: 12px; }
+  .app-meta dt { flex: 0 0 auto; }
+  .app-card .btn {
+    grid-column: 1 / -1; max-width: none; margin-top: clamp(8px, 1.4svh, 14px);
+    padding-top: clamp(8px, 1.3svh, 12px); padding-bottom: clamp(8px, 1.3svh, 12px); font-size: 15px;
+  }
+  .credit { margin-top: clamp(8px, 1.6svh, 18px); }
+}
+/* ブラウザのバーで高さが減ったスマートフォン：ひとことを省き、余白を詰める */
+@media (max-width: 939px) and (max-height: 760px) {
+  main { padding-top: 50px; padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+  .lead-short { display: none; }
+  .intro-sub { margin-bottom: 0; }
+  .apps { margin-top: 10px; }
+  .app-list { gap: 8px; }
+  .app-card { padding-top: 9px; padding-bottom: 10px; }
+  .app-card .btn { margin-top: 7px; padding-top: 7px; padding-bottom: 7px; }
+  .credit { margin-top: 6px; }
+}
+/* 背の低いスマートフォン（iPhone SE など）：英字の見出しと副題を省く */
+@media (max-width: 939px) and (max-height: 620px) {
+  .intro-eyebrow, .app-sub { display: none; }
+  .intro-title { font-size: clamp(28px, 8vw, 34px); }
+  .app-art { grid-row: 1 / span 2; width: 46px; }
+  .app-card { grid-template-columns: 46px 1fr; padding-top: 7px; padding-bottom: 8px; }
+  .app-card .btn { margin-top: 6px; padding-top: 6px; padding-bottom: 6px; font-size: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-@media (max-width: 480px) {
-  .intro-sub { letter-spacing: .14em; font-size: 15px; }
-  .intro-lead { font-size: 14px; }
-  .intro-art { height: 100px; transform: scale(.85); margin-bottom: 6px; }
-  .apps { margin-top: 28px; }
-}
